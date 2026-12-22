@@ -1,14 +1,19 @@
-// Baja el feed RSS del canal de YouTube, descarta los Shorts y actualiza
+// Baja los feeds RSS del canal de YouTube, descarta los Shorts y actualiza
 // data/videos.json. Lo ejecuta .github/workflows/videos.yml una vez al día.
 // Sin dependencias: necesita Node 18 o superior.
 //
+// Usa dos feeds, porque cada uno trae solo las ~15 entradas más recientes:
+//  - el del canal, que mezcla videos y Shorts (los Shorts tienen /shorts/ en el enlace);
+//  - el de la lista automática de videos largos del canal (UULF…), que no trae Shorts.
+//
 // Uso:  node scripts/actualizar-videos.mjs
-//       node scripts/actualizar-videos.mjs --feed ruta/a/feed.xml   (para probar sin red)
+//       node scripts/actualizar-videos.mjs --feed canal.xml [--largos largos.xml]   (para probar sin red)
 
 import { readFile, writeFile } from 'node:fs/promises';
 
 const CANAL = 'UC_zpQjl26KRszwl7FwtH82g';
 const FEED = `https://www.youtube.com/feeds/videos.xml?channel_id=${CANAL}`;
+const FEED_LARGOS = `https://www.youtube.com/feeds/videos.xml?playlist_id=UULF${CANAL.slice(2)}`;
 const ARCHIVO = new URL('../data/videos.json', import.meta.url);
 const MAXIMO = 50; // cuántos videos se guardan como máximo
 
@@ -46,21 +51,38 @@ function leerFeed(xml) {
   });
 }
 
-async function obtenerXml() {
-  const i = process.argv.indexOf('--feed');
-  if (i !== -1) return readFile(process.argv[i + 1], 'utf8');
-  const r = await fetch(FEED, { headers: { 'User-Agent': 'clarionida.com videos' } });
-  if (!r.ok) throw new Error(`El feed respondió ${r.status}`);
+function argumento(nombre) {
+  const i = process.argv.indexOf(nombre);
+  return i === -1 ? null : process.argv[i + 1];
+}
+
+async function obtenerXml(url, archivoLocal) {
+  if (archivoLocal) return readFile(archivoLocal, 'utf8');
+  const r = await fetch(url, { headers: { 'User-Agent': 'clarionida.com videos' } });
+  if (!r.ok) throw new Error(`${url} respondió ${r.status}`);
   return r.text();
 }
 
-const entradas = leerFeed(await obtenerXml());
-if (!entradas.length) throw new Error('El feed no trajo entradas; no se toca videos.json.');
+async function leer(url, archivoLocal) {
+  try {
+    return leerFeed(await obtenerXml(url, archivoLocal));
+  } catch (e) {
+    console.warn(`Aviso: ${e.message}`);
+    return [];
+  }
+}
 
-const nuevos = entradas
-  .filter((v) => v.id && !v.esShort)
+const probando = argumento('--feed') !== null;
+const canal = await leer(FEED, argumento('--feed'));
+const largos = probando && !argumento('--largos') ? [] : await leer(FEED_LARGOS, argumento('--largos'));
+if (!canal.length && !largos.length) {
+  throw new Error('Ningún feed trajo entradas; no se toca videos.json.');
+}
+
+const shorts = new Set(canal.filter((v) => v.esShort).map((v) => v.id));
+const nuevos = [...canal, ...largos]
+  .filter((v) => v.id && !v.esShort && !shorts.has(v.id))
   .map(({ esShort, ...v }) => v);
-const shorts = new Set(entradas.filter((v) => v.esShort).map((v) => v.id));
 
 let anteriores = [];
 try {
@@ -84,5 +106,5 @@ if (salida === antes) {
   console.log(`Sin cambios (${videos.length} videos).`);
 } else {
   await writeFile(ARCHIVO, salida);
-  console.log(`videos.json actualizado: ${videos.length} videos (${shorts.size} Shorts descartados del feed).`);
+  console.log(`videos.json actualizado: ${videos.length} videos (${shorts.size} Shorts descartados del feed del canal).`);
 }

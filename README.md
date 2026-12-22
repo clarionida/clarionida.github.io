@@ -57,9 +57,9 @@ En el HTML, `data-enlace="clave"` pone el `href` desde `enlaces`, y `data-si-enl
 
 `.github/workflows/videos.yml` corre una vez al día y también a mano (`workflow_dispatch`). Ejecuta `scripts/actualizar-videos.mjs`, que:
 
-1. Baja el feed RSS del canal (unas 15 entradas).
-2. Descarta los Shorts (entradas cuyo enlace contiene `/shorts/`).
-3. Combina el resultado con lo que ya había en `data/videos.json`, para no perder videos cuando el feed se llena de Shorts.
+1. Baja dos feeds RSS, cada uno con unas 15 entradas: el del canal, que mezcla videos y Shorts, y el de la lista automática de videos largos del canal (`UULF` + el id del canal sin `UC`), que no trae Shorts.
+2. Descarta los Shorts (entradas del feed del canal cuyo enlace contiene `/shorts/`).
+3. Combina el resultado con lo que ya había en `data/videos.json`, para no perder videos viejos. Si un feed falla, sigue con el otro; si fallan los dos, no toca el archivo y el workflow falla.
 4. Escribe `data/videos.json` (título, id, fecha y miniatura). El workflow solo hace commit si el archivo cambió.
 
 La home carga ese archivo y muestra los 3 más recientes. Si falla o está vacío, solo queda el enlace al canal.
@@ -67,7 +67,7 @@ La home carga ese archivo y muestra los 3 más recientes. Si falla o está vací
 Para probar el script sin red:
 
 ```bash
-node scripts/actualizar-videos.mjs --feed ruta/a/feed.xml
+node scripts/actualizar-videos.mjs --feed canal.xml --largos largos.xml
 ```
 
 ## Idiomas
