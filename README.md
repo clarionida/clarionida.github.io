@@ -8,7 +8,8 @@ Sitio estático de [Clariónida](https://clarionida.com): HTML, CSS y JavaScript
 |---|---|---|
 | `/` | `index.html` | Home: una entrada de diccionario donde cada acepción lleva a una parte del proyecto |
 | `/clarionida` | `clarionida/index.html` | La palabra: definición, etimología, ejemplos y origen |
-| `/libreta` | `libreta/index.html` | Página de la libreta impresa, con sección en inglés (`#english`) |
+| `/libreta` | `libreta/index.html` | Página de la libreta impresa *Mi 2027 en colores*: presentación, uso, preguntas frecuentes y enlaces de compra |
+| `/libreta/en` | `libreta/en/index.html` | La misma página para la edición en inglés, *My 2027 in Color* |
 | `/enlaces` | `enlaces/index.html` | Página de enlaces para las bios de redes sociales |
 | `/apoya` | `apoya/index.html` | Donaciones (Stripe) |
 | `/en`, `/pt` | `en/index.html`, `pt/index.html` | Presentación breve en inglés y portugués |
@@ -47,7 +48,6 @@ Todo es opcional. Lo que queda vacío (`''`) se oculta o se muestra como marcado
 | `enlaces.whatsapp` | Enlace de WhatsApp en el pie y en `/enlaces`. Oculto si está vacío |
 | `enlaces.substack` | URL de la publicación en Substack, sin barra final. El formulario de las cartas envía el correo a `<substack>/api/v1/free` |
 | `enlaces.ultimaCarta` | Enlace a la última carta publicada |
-| `enlaces.amazonLibreta`, `enlaces.amazonLibretaEn` | Botones de compra en `/libreta` (español e inglés) y `/enlaces` |
 | `formularioClarionida` | Endpoint de [Formspree](https://formspree.io) para el formulario "Cuéntanos tu clariónida" |
 | `cloudflareToken` | Token de Cloudflare Web Analytics (sin cookies) |
 
@@ -57,9 +57,9 @@ En el HTML, `data-enlace="clave"` pone el `href` desde `enlaces`, y `data-si-enl
 
 `.github/workflows/videos.yml` corre una vez al día y también a mano (`workflow_dispatch`). Ejecuta `scripts/actualizar-videos.mjs`, que:
 
-1. Baja el feed RSS del canal (unas 15 entradas).
-2. Descarta los Shorts (entradas cuyo enlace contiene `/shorts/`).
-3. Combina el resultado con lo que ya había en `data/videos.json`, para no perder videos cuando el feed se llena de Shorts.
+1. Baja dos feeds RSS, cada uno con unas 15 entradas: el del canal, que mezcla videos y Shorts, y el de la lista automática de videos largos del canal (`UULF` + el id del canal sin `UC`), que no trae Shorts.
+2. Descarta los Shorts (entradas del feed del canal cuyo enlace contiene `/shorts/`).
+3. Combina el resultado con lo que ya había en `data/videos.json`, para no perder videos viejos. Si un feed falla, sigue con el otro; si fallan los dos, no toca el archivo y el workflow falla.
 4. Escribe `data/videos.json` (título, id, fecha y miniatura). El workflow solo hace commit si el archivo cambió.
 
 La home carga ese archivo y muestra los 3 más recientes. Si falla o está vacío, solo queda el enlace al canal.
@@ -67,8 +67,17 @@ La home carga ese archivo y muestra los 3 más recientes. Si falla o está vací
 Para probar el script sin red:
 
 ```bash
-node scripts/actualizar-videos.mjs --feed ruta/a/feed.xml
+node scripts/actualizar-videos.mjs --feed canal.xml --largos largos.xml
 ```
+
+## Páginas de la libreta y buscadores
+
+`/libreta` y `/libreta/en` también sirven como páginas de producto para buscadores y asistentes de IA:
+
+- Todo el contenido está en el HTML, sin depender de JavaScript.
+- Cada una tiene datos estructurados JSON-LD (`Book` con las dos ediciones y `FAQPage`). **Si cambias una pregunta frecuente, cámbiala también en el JSON-LD de la misma página.**
+- Se enlazan entre sí con `hreflang`. En `/libreta`, un aviso (`data-aviso-idioma="en"`) sugiere la página en inglés si el navegador está en inglés. No redirige, porque el QR de las dos ediciones apunta a `/libreta`.
+- `llms.txt`, en la raíz, resume el sitio para asistentes de IA.
 
 ## Idiomas
 
@@ -82,5 +91,5 @@ El sitio principal está en español. `/en` y `/pt` presentan el proyecto y enla
 
 ## Rutas que no deben cambiar
 
-- **`/libreta`** está impresa como código QR en una libreta física. No se puede mover ni renombrar.
+- **`/libreta`** está impresa como código QR en la libreta física. No se puede mover ni renombrar. El QR de la edición en inglés apunta a `/libreta/#english`: un script al inicio de `libreta/index.html` lo manda a `/libreta/en/`, y sin JavaScript el ancla lleva al botón «English edition» (`id="english"`).
 - **`/antiResumenIA/`** era la ruta de la página de la extensión antes de que su repo se llamara `buscar-sin-ia`. GitHub Pages no redirige solo después de renombrar un repo, así que estas carpetas y `404.html` hacen la redirección. Ningún repo de la cuenta debe volver a llamarse `antiResumenIA`: su project site taparía estas redirecciones, y además rompería la redirección que GitHub hace de los enlaces viejos del repo.

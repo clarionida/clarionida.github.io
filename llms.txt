@@ -1,0 +1,29 @@
+# Clariónida
+
+> Clariónida es un proyecto cultural en español: videoensayos que cruzan arte, ciencia y cultura, una carta mensual con cosas que vale la pena mirar, y un taller donde se hacen objetos útiles. "Clariónida" es también una palabra acuñada por el proyecto en agosto de 2025: estado repentino de plenitud e inspiración que surge al percibir algo bello o significativo.
+
+## La palabra
+
+- [clariónida: definición, etimología, ejemplos y origen](https://clarionida.com/clarionida/)
+
+## Libreta: Mi 2027 en colores / My 2027 in Color
+
+Registro anual impreso (habit tracker, mood tracker, "year in pixels") para llenar a mano: un cuadro de color por día en 12 categorías (ánimo, energía, estrés, sueño, cuerpo y salud, movimiento, lectura, agua, pantallas, vida social, tiempo para mí y ciclo menstrual), más registro del ciclo y de síntomas, 10 cuadrículas para categorías propias, resumen mensual y cierre de año. 15.2 × 22.9 cm (6 × 9 in), 88 páginas. Ediciones separadas en español e inglés, en Amazon.
+
+- [Mi 2027 en colores (español)](https://clarionida.com/libreta/): presentación, uso y preguntas frecuentes
+- [My 2027 in Color (English)](https://clarionida.com/libreta/en/): overview, how to use it and FAQ
+- [Comprar la edición en español en Amazon](https://www.amazon.com/dp/B0HT2ZMTNR)
+- [Buy the English edition on Amazon](https://www.amazon.com/dp/B0HT2PQMZR)
+
+## Herramientas gratuitas
+
+- [Buscar sin IA](https://clarionida.com/buscar-sin-ia/): extensión gratuita para Chrome que oculta los resúmenes de IA, los anuncios y otros recuadros de Google. También en inglés: [Search Without AI](https://clarionida.com/buscar-sin-ia/en/)
+- [cuánto dormir](https://cuantodormir.com): calculadora de ciclos de sueño en español, inglés y portugués
+
+## Más
+
+- [Inicio](https://clarionida.com/)
+- [Clariónida in English](https://clarionida.com/en/)
+- [Clariónida em português](https://clarionida.com/pt/)
+- [Canal de YouTube](https://www.youtube.com/@clarionida)
+- [Apoya a Clariónida](https://clarionida.com/apoya/)
