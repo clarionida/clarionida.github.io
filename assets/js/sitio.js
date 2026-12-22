@@ -37,13 +37,13 @@
   /* ---------- Mensajes de formularios (según el idioma de la sección) ---------- */
   var TEXTOS = {
     es: {
-      cartasPendiente: 'Las cartas todavía no empiezan. Vuelve pronto o síguenos en Instagram para enterarte.'
+      cartasPendiente: 'Las cartas digitales todavía no empiezan. Vuelve pronto o síguenos en Instagram para enterarte.'
     },
     en: {
-      cartasPendiente: 'The letters haven’t started yet. Come back soon, or follow us on Instagram to hear when they do.'
+      cartasPendiente: 'The newsletter hasn’t started yet. Come back soon, or follow us on Instagram to hear when it does.'
     },
     pt: {
-      cartasPendiente: 'As cartas ainda não começaram. Volte em breve ou siga a gente no Instagram para saber quando começarem.'
+      cartasPendiente: 'As cartas digitais ainda não começaram. Volte em breve ou siga a gente no Instagram para saber quando começarem.'
     }
   };
   function texto(el, clave) {
