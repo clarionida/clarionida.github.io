@@ -1,5 +1,5 @@
 /* clarionida.com — hoja de estilo única.
-   Colores y tipografías según el brief: cambia aquí y se aplica a todo el sitio. */
+   Los colores y las tipografías son variables en :root; cambiarlos aquí los cambia en todo el sitio. */
 
 :root {
   --fondo: #E1DAC9;
