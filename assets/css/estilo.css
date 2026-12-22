@@ -257,7 +257,16 @@ a:hover { color: var(--bermellon-oscuro); }
 
 /* ---------- Celular ---------- */
 @media (max-width: 760px) {
-  .nav { order: 3; width: 100%; gap: 6px 20px; font-size: 16px; }
+  /* En celular, el menú va en una sola línea: lo extra (Acerca, cambios de idioma) está en el pie. */
+  .nav { order: 3; width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 0 10px; font-size: min(16px, 4.1vw); }
+  .nav a { white-space: nowrap; }
+  .nav__extra { display: none; }
+}
+@media (max-width: 350px) {
+  /* Celulares muy angostos: logo y botón más compactos para que quepan en una fila. */
+  .marca img { height: 32px; }
+  .marca span { font-size: 19px; }
+  .cabecera .boton--chico { padding: 10px 16px; font-size: 15px; }
 }
 @media (max-width: 640px) {
   :root { --margen: 20px; }
