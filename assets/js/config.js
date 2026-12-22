@@ -10,7 +10,7 @@ window.CLARIONIDA = {
     // Ej.: 'https://whatsapp.com/channel/XXXX' o 'https://wa.me/XXXX'
     whatsapp: '',
     // Ej.: 'https://clarionida.substack.com' (sin barra al final)
-    substack: '',
+    substack: 'https://clarionida.substack.com',
     // Enlace a la última carta publicada en Substack
     ultimaCarta: ''
   },

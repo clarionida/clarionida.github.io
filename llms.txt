@@ -26,4 +26,5 @@ Registro anual impreso (habit tracker, mood tracker, "year in pixels") para llen
 - [Clariónida in English](https://clarionida.com/en/)
 - [Clariónida em português](https://clarionida.com/pt/)
 - [Canal de YouTube](https://www.youtube.com/@clarionida)
+- [Cartas digitales (newsletter mensual en Substack)](https://clarionida.substack.com)
 - [Apoya a Clariónida](https://clarionida.com/apoya/)
