@@ -29,6 +29,8 @@ CNAME                      Dominio propio para GitHub Pages
 
 Los textos entre `[corchetes]` son marcadores de contenido pendiente.
 
+El pie de cada página (`<footer class="pie">`) es un mapa del sitio con todas las páginas y herramientas, en el idioma de la página. Si agregas una página o un enlace, agrégalo al pie de todos los HTML (excepto `/enlaces`, que no tiene pie).
+
 ## Desarrollo local
 
 Las rutas son absolutas (`/assets/...`), así que hay que servir el sitio desde la raíz del repo:
@@ -48,7 +50,6 @@ Todo es opcional. Lo que queda vacío (`''`) se oculta o se muestra como marcado
 | `enlaces.whatsapp` | Enlace de WhatsApp en el pie y en `/enlaces`. Oculto si está vacío |
 | `enlaces.substack` | URL de la publicación en Substack, sin barra final. El formulario de las cartas envía el correo a `<substack>/api/v1/free` |
 | `enlaces.ultimaCarta` | Enlace a la última carta publicada |
-| `formularioClarionida` | Endpoint de [Formspree](https://formspree.io) para el formulario "Cuéntanos tu clariónida" |
 | `cloudflareToken` | Token de Cloudflare Web Analytics (sin cookies) |
 
 En el HTML, `data-enlace="clave"` pone el `href` desde `enlaces`, y `data-si-enlace="clave"` muestra un elemento (que empieza con `hidden`) solo si la clave tiene valor. Los mensajes de los formularios están en `sitio.js` (`TEXTOS`) y se eligen según el atributo `lang` más cercano.

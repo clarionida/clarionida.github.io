@@ -106,39 +106,53 @@
       <p>Una palabra nueva solo vive si alguien la usa. Si alguna vez tuviste una clariónida, ya sabes lo que significa: úsala, dila, escríbela, regálasela a alguien.</p>
     </section>
 
-    <section class="seccion" aria-labelledby="t-cuentanos">
-      <div class="palabra__form" style="max-width: 640px">
-        <form class="form-clarionida" data-clarionida>
-          <label id="t-cuentanos">Cuéntanos tu clariónida
-            <small>¿Cuándo fue la última vez que tuviste una?</small>
-            <textarea class="campo" name="clarionida" rows="6" required></textarea>
-          </label>
-          <input class="oculto-visual" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <input type="hidden" name="_subject" value="Nueva clariónida (desde /clarionida)">
-          <button class="boton boton--oscuro" type="submit">Enviar</button>
-        </form>
-      </div>
-    </section>
 
   </div>
 </main>
 
 <footer class="pie">
-  <div class="contenedor pie__dentro">
-    <nav aria-label="Redes">
-      <a href="https://www.youtube.com/@clarionida">YouTube</a>
-      <a href="https://www.instagram.com/clarionida">Instagram</a>
-      <a href="https://www.tiktok.com/@clarionida">TikTok</a>
-      <a href="https://www.facebook.com/clarionida">Facebook</a>
-      <a href="https://x.com/clarionida">X</a>
-      <a data-enlace="whatsapp" data-si-enlace="whatsapp" href="#" hidden>WhatsApp</a>
+  <div class="contenedor">
+    <nav class="pie__mapa" aria-label="Mapa del sitio">
+      <div>
+        <h2>Clariónida</h2>
+        <ul>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/clarionida/">La palabra</a></li>
+          <li><a href="/#videoensayos">Videoensayos</a></li>
+          <li><a href="/#cartas">Cartas</a></li>
+          <li><a href="/apoya/">Apoya a Clariónida</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>El taller</h2>
+        <ul>
+          <li class="pie__herramienta"><span>Mi 2027 en colores</span><ul><li><a href="/libreta/">Cómo es y cómo se usa</a></li><li><a href="https://www.amazon.com/dp/B0HT2ZMTNR">Comprar en Amazon</a></li></ul></li>
+          <li class="pie__herramienta"><span>Buscar sin IA</span><ul><li><a href="/buscar-sin-ia/">Qué hace y preguntas</a></li><li><a href="https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc">Instalar en Chrome</a></li></ul></li>
+          <li class="pie__herramienta"><span>cuánto dormir</span><ul><li><a href="https://cuantodormir.com/">Abrir la calculadora</a></li><li><a href="https://cuantodormir.com/como-calculamos/">Cómo calculamos</a></li></ul></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Redes</h2>
+        <ul>
+          <li><a href="https://www.youtube.com/@clarionida">YouTube</a></li>
+          <li><a href="https://www.instagram.com/clarionida">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@clarionida">TikTok</a></li>
+          <li><a href="https://www.facebook.com/clarionida">Facebook</a></li>
+          <li><a href="https://x.com/clarionida">X</a></li>
+          <li data-si-enlace="whatsapp" hidden><a data-enlace="whatsapp" href="#">WhatsApp</a></li>
+          <li><a href="/enlaces/">Todos los enlaces</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Idioma</h2>
+        <ul class="idiomas">
+          <li><a href="/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="/en/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/pt/" hreflang="pt" lang="pt">Português</a></li>
+        </ul>
+      </div>
     </nav>
-    <nav class="idiomas" aria-label="Idioma">
-      <a href="/" hreflang="es" lang="es">Español</a>
-      <a href="/en/" hreflang="en" lang="en">English</a>
-      <a href="/pt/" hreflang="pt" lang="pt">Português</a>
-    </nav>
-    <span class="pie__firma">© <span data-anio>2026</span> Clariónida · clarionida.com</span>
+    <p class="pie__firma">© <span data-anio>2026</span> Clariónida · clarionida.com</p>
   </div>
 </footer>
 </body>

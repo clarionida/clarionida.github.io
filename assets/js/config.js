@@ -2,8 +2,8 @@
  * Configuración del sitio: enlaces e integraciones opcionales.
  * Deja '' lo que no se use.
  *
- * Lo que está vacío se oculta (WhatsApp, Amazon) o queda como marcador
- * (formulario de las cartas, formulario "Cuéntanos tu clariónida").
+ * Lo que está vacío se oculta (WhatsApp, última carta) o queda en espera
+ * (formulario de las cartas).
  */
 window.CLARIONIDA = {
   enlaces: {
@@ -14,11 +14,6 @@ window.CLARIONIDA = {
     // Enlace a la última carta publicada en Substack
     ultimaCarta: ''
   },
-
-  // Formulario "Cuéntanos tu clariónida".
-  // Endpoint de un formulario de https://formspree.io,
-  // por ejemplo 'https://formspree.io/f/abcdwxyz'.
-  formularioClarionida: '',
 
   // Analítica sin cookies: Cloudflare Web Analytics.
   // Es el "token" del fragmento que da dash.cloudflare.com → Web Analytics
