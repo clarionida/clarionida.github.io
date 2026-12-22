@@ -37,22 +37,13 @@
   /* ---------- Mensajes de formularios (según el idioma de la sección) ---------- */
   var TEXTOS = {
     es: {
-      cartasPendiente: 'Las cartas todavía no empiezan. Vuelve pronto o síguenos en Instagram para enterarte.',
-      formPendiente: 'Este formulario todavía no está disponible. Vuelve pronto.',
-      enviado: 'Enviado. Gracias.',
-      error: 'No se pudo enviar. Inténtalo de nuevo en un momento.'
+      cartasPendiente: 'Las cartas todavía no empiezan. Vuelve pronto o síguenos en Instagram para enterarte.'
     },
     en: {
-      cartasPendiente: 'The letters haven’t started yet. Come back soon, or follow us on Instagram to hear when they do.',
-      formPendiente: 'This form isn’t available yet. Please come back soon.',
-      enviado: 'Sent. Thank you.',
-      error: 'Could not send. Please try again in a moment.'
+      cartasPendiente: 'The letters haven’t started yet. Come back soon, or follow us on Instagram to hear when they do.'
     },
     pt: {
-      cartasPendiente: 'As cartas ainda não começaram. Volte em breve ou siga a gente no Instagram para saber quando começarem.',
-      formPendiente: 'Este formulário ainda não está disponível. Volte em breve.',
-      enviado: 'Enviado. Obrigado.',
-      error: 'Não foi possível enviar. Tente de novo em um momento.'
+      cartasPendiente: 'As cartas ainda não começaram. Volte em breve ou siga a gente no Instagram para saber quando começarem.'
     }
   };
   function texto(el, clave) {
@@ -86,33 +77,6 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       mensaje(form, texto(form, 'cartasPendiente'), false);
-    });
-  });
-
-  /* ---------- Formulario "Cuéntanos tu clariónida" (Formspree) ---------- */
-  document.querySelectorAll('form[data-clarionida]').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var destino = C.formularioClarionida;
-      if (!destino) {
-        mensaje(form, texto(form, 'formPendiente'), true);
-        return;
-      }
-      var boton = form.querySelector('button[type="submit"]');
-      if (boton) boton.disabled = true;
-      fetch(destino, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
-      }).then(function (r) {
-        if (!r.ok) throw new Error(String(r.status));
-        form.reset();
-        mensaje(form, texto(form, 'enviado'), false);
-      }).catch(function () {
-        mensaje(form, texto(form, 'error'), true);
-      }).then(function () {
-        if (boton) boton.disabled = false;
-      });
     });
   });
 
