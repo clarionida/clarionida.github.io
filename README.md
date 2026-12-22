@@ -47,7 +47,6 @@ Todo es opcional. Lo que queda vacío (`''`) se oculta o se muestra como marcado
 
 | Clave | Para qué |
 |---|---|
-| `enlaces.whatsapp` | Enlace de WhatsApp en el pie y en `/enlaces`. Oculto si está vacío |
 | `enlaces.substack` | URL de la publicación en Substack, sin barra final. El formulario de las cartas envía el correo a `<substack>/api/v1/free` |
 | `enlaces.ultimaCarta` | Enlace a la última carta publicada |
 | `cloudflareToken` | Token de Cloudflare Web Analytics (sin cookies) |
