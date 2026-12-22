@@ -1,98 +1,86 @@
 # clarionida.com
 
-Sitio estático de Clariónida: HTML, CSS y JS sin framework, publicado con GitHub Pages en `clarionida.com`.
+Sitio estático de [Clariónida](https://clarionida.com): HTML, CSS y JavaScript sin framework, sin dependencias y sin paso de compilación. Se publica con GitHub Pages como sitio de usuario (`clarionida.github.io`) con el dominio propio `clarionida.com`.
 
 ## Estructura
 
-| Ruta | Archivo |
-|---|---|
-| `/` | `index.html` (home, entrada de diccionario) |
-| `/clarionida` | `clarionida/index.html` (la palabra) |
-| `/libreta` | `libreta/index.html` (destino del QR de la libreta Habit tracker 2027) |
-| `/enlaces` | `enlaces/index.html` (link-in-bio) |
-| `/apoya` | `apoya/index.html` (donaciones con Stripe) |
-| `/en`, `/pt` | `en/index.html`, `pt/index.html` (presentación breve en inglés y portugués) |
-| `/antiResumenIA`, `/antiResumenIA/en` | redirigen a `/buscar-sin-ia/` (ruta vieja de la extensión) |
-| cualquier otra | `404.html` (si empieza con `/antiResumenIA/`, también redirige a `/buscar-sin-ia/`) |
+| Ruta | Archivo | Qué es |
+|---|---|---|
+| `/` | `index.html` | Home: una entrada de diccionario donde cada acepción lleva a una parte del proyecto |
+| `/clarionida` | `clarionida/index.html` | La palabra: definición, etimología, ejemplos y origen |
+| `/libreta` | `libreta/index.html` | Página de la libreta impresa, con sección en inglés (`#english`) |
+| `/enlaces` | `enlaces/index.html` | Página de enlaces para las bios de redes sociales |
+| `/apoya` | `apoya/index.html` | Donaciones (Stripe) |
+| `/en`, `/pt` | `en/index.html`, `pt/index.html` | Presentación breve en inglés y portugués |
+| `/antiResumenIA/…` | `antiResumenIA/`, `antiresumenia/` | Redirecciones de la ruta vieja de la extensión a `/buscar-sin-ia/` |
+| otra | `404.html` | Página de error. Si la ruta empieza con `/antiResumenIA/`, redirige a `/buscar-sin-ia/` |
 
-`/buscar-sin-ia/` no está en este repo: es el project site del repo `clarionida/buscar-sin-ia` (antes `antiResumenIA`), que GitHub Pages publica bajo este dominio.
+```
+assets/css/estilo.css      Todos los estilos. Colores y tipografías, como variables al principio
+assets/js/config.js        Enlaces e integraciones opcionales (ver abajo)
+assets/js/sitio.js         Comportamiento común: enlaces configurables, formularios, videos, analítica
+assets/img/                Logo, favicon e imagen para redes
+data/videos.json           Videos recientes del canal. Lo escribe la GitHub Action, no se edita a mano
+scripts/actualizar-videos.mjs   Genera data/videos.json desde el feed RSS de YouTube
+.github/workflows/videos.yml    Corre ese script una vez al día
+CNAME                      Dominio propio para GitHub Pages
+```
 
-- `assets/css/estilo.css`: todos los estilos. Los colores y las tipografías están al principio, como variables.
-- `assets/js/config.js`: **lo único que hay que tocar para conectar lo pendiente** (WhatsApp, Substack, Amazon, Formspree, analítica).
-- `assets/js/sitio.js`: comportamiento común (formularios, videos, analítica).
-- `data/videos.json`: lo escribe la GitHub Action, no se edita a mano.
-- Los textos entre `[corchetes]` son marcadores que faltan por escribir.
+Los textos entre `[corchetes]` son marcadores de contenido pendiente.
 
-## Ver el sitio en tu computadora
+## Desarrollo local
+
+Las rutas son absolutas (`/assets/...`), así que hay que servir el sitio desde la raíz del repo:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Luego abre http://localhost:8000.
+Luego abre http://localhost:8000. El servidor de Python no usa `404.html`; GitHub Pages sí.
+
+## Configuración (`assets/js/config.js`)
+
+Todo es opcional. Lo que queda vacío (`''`) se oculta o se muestra como marcador:
+
+| Clave | Para qué |
+|---|---|
+| `enlaces.whatsapp` | Enlace de WhatsApp en el pie y en `/enlaces`. Oculto si está vacío |
+| `enlaces.substack` | URL de la publicación en Substack, sin barra final. El formulario de las cartas envía el correo a `<substack>/api/v1/free` |
+| `enlaces.ultimaCarta` | Enlace a la última carta publicada |
+| `enlaces.amazonLibreta`, `enlaces.amazonLibretaEn` | Botones de compra en `/libreta` (español e inglés) y `/enlaces` |
+| `formularioClarionida` | Endpoint de [Formspree](https://formspree.io) para el formulario "Cuéntanos tu clariónida" |
+| `cloudflareToken` | Token de Cloudflare Web Analytics (sin cookies) |
+
+En el HTML, `data-enlace="clave"` pone el `href` desde `enlaces`, y `data-si-enlace="clave"` muestra un elemento (que empieza con `hidden`) solo si la clave tiene valor. Los mensajes de los formularios están en `sitio.js` (`TEXTOS`) y se eligen según el atributo `lang` más cercano.
 
 ## Videos de YouTube
 
-`.github/workflows/videos.yml` corre una vez al día y también a mano (Actions → "Actualizar videos de YouTube" → Run workflow). Baja el feed RSS del canal, descarta los Shorts (enlaces con `/shorts/`) y escribe `data/videos.json` con título, id, fecha y miniatura. Solo hace commit si algo cambió. Además combina lo nuevo con lo que ya estaba guardado, así no se pierden videoensayos cuando el feed (que trae unas 15 entradas) se llena de Shorts. La home muestra los 3 más recientes.
+`.github/workflows/videos.yml` corre una vez al día y también a mano (`workflow_dispatch`). Ejecuta `scripts/actualizar-videos.mjs`, que:
 
-Después de fusionar a `main`, ejecútala una vez a mano para llenar `data/videos.json`.
+1. Baja el feed RSS del canal (unas 15 entradas).
+2. Descarta los Shorts (entradas cuyo enlace contiene `/shorts/`).
+3. Combina el resultado con lo que ya había en `data/videos.json`, para no perder videos cuando el feed se llena de Shorts.
+4. Escribe `data/videos.json` (título, id, fecha y miniatura). El workflow solo hace commit si el archivo cambió.
 
-## Pendientes en `assets/js/config.js`
+La home carga ese archivo y muestra los 3 más recientes. Si falla o está vacío, solo queda el enlace al canal.
 
-- `whatsapp`: el enlace aparece solo cuando tenga valor.
-- `substack`: cuando exista, el formulario de las cartas envía el correo directo a Substack (`<substack>/api/v1/free`), sin cambiar el diseño. Si prefieres el embed oficial de Substack (un iframe), se reemplaza el `<form data-cartas>` por el código que da Substack.
-- `ultimaCarta`: enlace a la última carta.
-- `amazonLibreta`: el botón aparece en `/libreta` y `/enlaces` cuando tenga valor.
-- `formularioClarionida`: endpoint de Formspree (plan gratis) para "Cuéntanos tu clariónida".
-- `cloudflareToken`: Cloudflare Web Analytics (sin cookies). Cuenta visitas por página, incluida `/libreta`.
+Para probar el script sin red:
+
+```bash
+node scripts/actualizar-videos.mjs --feed ruta/a/feed.xml
+```
 
 ## Idiomas
 
-El sitio principal está en español, igual que los videoensayos y las cartas. Los videoensayos tienen subtítulos oficiales y pista de audio en inglés y portugués en YouTube; las cartas son solo en español. `/en` y `/pt` son páginas breves que presentan el proyecto y llevan a las versiones en ese idioma de las herramientas del taller. `/libreta` tiene una sección en inglés (`#english`) porque la libreta es bilingüe. Las traducciones de los textos provisionales también son provisionales.
+El sitio principal está en español. `/en` y `/pt` presentan el proyecto y enlazan a las versiones en esos idiomas de las herramientas del taller. `/libreta` incluye una sección en inglés. Las páginas declaran sus alternativas con `hreflang`, y el pie de cada página tiene un selector de idioma.
 
-## Publicar en clarionida.com
+## Publicación
 
-### 1. Repositorios (en este orden)
+- **GitHub Pages:** Settings → Pages → "Deploy from a branch", rama `main`, carpeta `/ (root)`. El archivo `.nojekyll` desactiva Jekyll.
+- **Dominio:** el archivo `CNAME` contiene `clarionida.com`. El DNS apunta el apex a las IP de GitHub Pages (registros A y AAAA) y `www` a `clarionida.github.io` (CNAME). Ver la [documentación de GitHub](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+- **Otros repos bajo el mismo dominio:** como este es el sitio de usuario, los project sites de la cuenta sin dominio propio se publican en `clarionida.com/<repo>/`. Así llega, por ejemplo, la página de la extensión Buscar sin IA a `/buscar-sin-ia/`, que no está en este repo.
 
-1. Renombra **este** repo a `clarionida.github.io` (Settings → General → Repository name). Así es el sitio de usuario y los project sites sin dominio propio quedan bajo `clarionida.com/<repo>`.
-2. Renombra `antiResumenIA` a `buscar-sin-ia`. Su página queda en `clarionida.com/buscar-sin-ia/`. No vuelvas a crear un repo llamado `antiResumenIA`: rompería la redirección que GitHub hace de los enlaces viejos del repo.
-3. Fusiona a `main` los cambios de los dos repos y vuelve a correr el workflow "Publicar página web" de `buscar-sin-ia` (pestaña Actions).
+## Rutas que no deben cambiar
 
-GitHub Pages no redirige solo después de renombrar un repo. Por eso este sitio tiene páginas en `/antiResumenIA/` que mandan a `/buscar-sin-ia/`, y `clarionida.github.io/antiResumenIA/` llega a ellas porque GitHub manda todo `clarionida.github.io` al dominio propio.
-
-### 2. GitHub Pages
-
-1. Settings → Pages → Source: "Deploy from a branch", rama `main`, carpeta `/ (root)`.
-2. Antes del DNS, verifica el dominio: tu foto de perfil → Settings → Pages → Add a domain → `clarionida.com`. GitHub te da un registro TXT (`_github-pages-challenge-clarionida`), que agregas en Squarespace.
-3. En Settings → Pages → Custom domain del repo debe quedar `clarionida.com` (el archivo `CNAME` ya lo trae).
-
-### 3. DNS en Squarespace (Domains → clarionida.com → DNS)
-
-Borra los registros predeterminados de Squarespace que apunten el apex o `www` a Squarespace, y agrega estos:
-
-| Tipo | Host | Valor |
-|---|---|---|
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| AAAA | @ | 2606:50c0:8000::153 |
-| AAAA | @ | 2606:50c0:8001::153 |
-| AAAA | @ | 2606:50c0:8002::153 |
-| AAAA | @ | 2606:50c0:8003::153 |
-| CNAME | www | clarionida.github.io |
-| TXT | _github-pages-challenge-clarionida | (el valor que da GitHub) |
-
-### 4. HTTPS
-
-Cuando GitHub muestre "DNS check successful" (puede tardar desde unos minutos hasta 24 horas), marca **Enforce HTTPS** en Settings → Pages.
-
-### 5. Antes de cambiar el QR
-
-Abre https://clarionida.com/libreta en el celular y confirma que carga con HTTPS. Recién entonces cambia el QR del manuscrito.
-
-### 6. Después de publicar
-
-Guarda en el Wayback Machine (https://web.archive.org → Save Page Now):
-- https://clarionida.com/clarionida/
-- https://www.youtube.com/watch?v=t9_IRkidehw
+- **`/libreta`** está impresa como código QR en una libreta física. No se puede mover ni renombrar.
+- **`/antiResumenIA/`** era la ruta de la página de la extensión antes de que su repo se llamara `buscar-sin-ia`. GitHub Pages no redirige solo después de renombrar un repo, así que estas carpetas y `404.html` hacen la redirección. Ningún repo de la cuenta debe volver a llamarse `antiResumenIA`: su project site taparía estas redirecciones, y además rompería la redirección que GitHub hace de los enlaces viejos del repo.
