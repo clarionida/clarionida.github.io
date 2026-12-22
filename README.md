@@ -29,6 +29,8 @@ CNAME                      Dominio propio para GitHub Pages
 
 Los textos entre `[corchetes]` son marcadores de contenido pendiente.
 
+El pie de cada página (`<footer class="pie">`) es un mapa del sitio con todas las páginas y herramientas, en el idioma de la página. Si agregas una página o un enlace, agrégalo al pie de todos los HTML (excepto `/enlaces`, que no tiene pie).
+
 ## Desarrollo local
 
 Las rutas son absolutas (`/assets/...`), así que hay que servir el sitio desde la raíz del repo:
