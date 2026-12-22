@@ -18,5 +18,5 @@ window.CLARIONIDA = {
   // Analítica sin cookies: Cloudflare Web Analytics.
   // Es el "token" del fragmento que da dash.cloudflare.com → Web Analytics
   // al agregar el sitio.
-  cloudflareToken: ''
+  cloudflareToken: 'bbdedcda4d494869b2391e093486e70e'
 };
