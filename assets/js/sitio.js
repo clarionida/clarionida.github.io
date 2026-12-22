@@ -65,13 +65,13 @@
   }
 
   /* ---------- Formulario de las cartas (Substack) ----------
-     Con Substack configurado, el formulario envía el correo directamente a
-     Substack (que muestra su propia página de confirmación). Sin Substack,
-     queda como marcador. */
+     Con Substack configurado, el formulario abre la página de suscripción de
+     Substack (<substack>/subscribe?email=...) con el correo ya escrito: la
+     persona solo confirma con «Suscribirse». Sin Substack, muestra un aviso. */
   document.querySelectorAll('form[data-cartas]').forEach(function (form) {
     if (enlaces.substack) {
-      form.setAttribute('action', sinBarraFinal(enlaces.substack) + '/api/v1/free?nojs=true');
-      form.setAttribute('method', 'post');
+      form.setAttribute('action', sinBarraFinal(enlaces.substack) + '/subscribe');
+      form.setAttribute('method', 'get');
       return;
     }
     form.addEventListener('submit', function (e) {
