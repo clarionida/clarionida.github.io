@@ -8,7 +8,8 @@ Sitio estático de [Clariónida](https://clarionida.com): HTML, CSS y JavaScript
 |---|---|---|
 | `/` | `index.html` | Home: una entrada de diccionario donde cada acepción lleva a una parte del proyecto |
 | `/clarionida` | `clarionida/index.html` | La palabra: definición, etimología, ejemplos y origen |
-| `/libreta` | `libreta/index.html` | Página de la libreta impresa, con sección en inglés (`#english`) |
+| `/libreta` | `libreta/index.html` | Página de la libreta impresa *Mi 2027 en colores*: presentación, uso, preguntas frecuentes y enlaces de compra |
+| `/libreta/en` | `libreta/en/index.html` | La misma página para la edición en inglés, *My 2027 in Color* |
 | `/enlaces` | `enlaces/index.html` | Página de enlaces para las bios de redes sociales |
 | `/apoya` | `apoya/index.html` | Donaciones (Stripe) |
 | `/en`, `/pt` | `en/index.html`, `pt/index.html` | Presentación breve en inglés y portugués |
@@ -47,7 +48,6 @@ Todo es opcional. Lo que queda vacío (`''`) se oculta o se muestra como marcado
 | `enlaces.whatsapp` | Enlace de WhatsApp en el pie y en `/enlaces`. Oculto si está vacío |
 | `enlaces.substack` | URL de la publicación en Substack, sin barra final. El formulario de las cartas envía el correo a `<substack>/api/v1/free` |
 | `enlaces.ultimaCarta` | Enlace a la última carta publicada |
-| `enlaces.amazonLibreta`, `enlaces.amazonLibretaEn` | Botones de compra en `/libreta` (español e inglés) y `/enlaces` |
 | `formularioClarionida` | Endpoint de [Formspree](https://formspree.io) para el formulario "Cuéntanos tu clariónida" |
 | `cloudflareToken` | Token de Cloudflare Web Analytics (sin cookies) |
 
@@ -69,6 +69,15 @@ Para probar el script sin red:
 ```bash
 node scripts/actualizar-videos.mjs --feed canal.xml --largos largos.xml
 ```
+
+## Páginas de la libreta y buscadores
+
+`/libreta` y `/libreta/en` también sirven como páginas de producto para buscadores y asistentes de IA:
+
+- Todo el contenido está en el HTML, sin depender de JavaScript.
+- Cada una tiene datos estructurados JSON-LD (`Book` con las dos ediciones y `FAQPage`). **Si cambias una pregunta frecuente, cámbiala también en el JSON-LD de la misma página.**
+- Se enlazan entre sí con `hreflang`. En `/libreta`, un aviso (`data-aviso-idioma="en"`) sugiere la página en inglés si el navegador está en inglés. No redirige, porque el QR de las dos ediciones apunta a `/libreta`.
+- `llms.txt`, en la raíz, resume el sitio para asistentes de IA.
 
 ## Idiomas
 

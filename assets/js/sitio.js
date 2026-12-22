@@ -21,6 +21,14 @@
     if (enlaces[el.getAttribute('data-sin-enlace')]) el.hidden = true;
   });
 
+  /* ---------- Aviso de idioma ----------
+     data-aviso-idioma="en" muestra el elemento (que empieza con hidden) solo si el
+     idioma preferido del navegador es ese. No redirige. */
+  document.querySelectorAll('[data-aviso-idioma]').forEach(function (el) {
+    var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    if (String(prefs[0] || '').toLowerCase().slice(0, 2) === el.getAttribute('data-aviso-idioma')) el.hidden = false;
+  });
+
   /* ---------- Año del pie ---------- */
   document.querySelectorAll('[data-anio]').forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
