@@ -29,20 +29,20 @@
   /* ---------- Mensajes de formularios (según el idioma de la sección) ---------- */
   var TEXTOS = {
     es: {
-      cartasPendiente: '[Mensaje mientras las cartas no estén conectadas a Substack]',
-      formPendiente: '[Formulario sin conectar: falta el endpoint de Formspree en config.js]',
+      cartasPendiente: 'Las cartas todavía no empiezan. Vuelve pronto o síguenos en Instagram para enterarte.',
+      formPendiente: 'Este formulario todavía no está disponible. Vuelve pronto.',
       enviado: 'Enviado. Gracias.',
       error: 'No se pudo enviar. Inténtalo de nuevo en un momento.'
     },
     en: {
-      cartasPendiente: '[Message while the letters are not connected to Substack]',
-      formPendiente: '[Form not connected: Formspree endpoint missing in config.js]',
+      cartasPendiente: 'The letters haven’t started yet. Come back soon, or follow us on Instagram to hear when they do.',
+      formPendiente: 'This form isn’t available yet. Please come back soon.',
       enviado: 'Sent. Thank you.',
       error: 'Could not send. Please try again in a moment.'
     },
     pt: {
-      cartasPendiente: '[Mensagem enquanto as cartas não estiverem conectadas ao Substack]',
-      formPendiente: '[Formulário não conectado: falta o endpoint do Formspree em config.js]',
+      cartasPendiente: 'As cartas ainda não começaram. Volte em breve ou siga a gente no Instagram para saber quando começarem.',
+      formPendiente: 'Este formulário ainda não está disponível. Volte em breve.',
       enviado: 'Enviado. Obrigado.',
       error: 'Não foi possível enviar. Tente de novo em um momento.'
     }
