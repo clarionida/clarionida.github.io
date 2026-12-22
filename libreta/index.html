@@ -21,6 +21,10 @@
 <meta name="theme-color" content="#E1DAC9">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<script>
+  // El QR de la edición en inglés apunta a /libreta/#english: llévalo a la página en inglés.
+  if (location.hash === '#english') location.replace('/libreta/en/');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">
@@ -289,7 +293,7 @@
       <p class="entradilla">Un cuadro de color por día, una categoría por página. Al terminar el año tienes tu 2027 entero frente a ti, y en los colores aparecen patrones que la memoria sola no alcanza a ver.</p>
       <div class="botones">
         <a class="boton" href="https://www.amazon.com/dp/B0HT2ZMTNR">Comprar en Amazon</a>
-        <a class="boton boton--claro" href="/libreta/en/" hreflang="en" lang="en">English edition</a>
+        <a class="boton boton--claro" id="english" href="/libreta/en/" hreflang="en" lang="en">English edition</a>
       </div>
       <p class="nota">En español y en inglés · 15.2 × 22.9 cm · 88 páginas</p>
     </div>
