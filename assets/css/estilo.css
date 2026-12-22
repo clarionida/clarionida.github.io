@@ -243,6 +243,16 @@ a:hover { color: var(--bermellon-oscuro); }
 .pie__mapa ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
 .pie__mapa a { text-decoration: none; }
 .pie__mapa a:hover { text-decoration: underline; }
+.pie__col--clarionida { order: 1; }
+.pie__col--taller { order: 2; }
+.pie__col--redes { order: 3; }
+.pie__col--idioma { order: 4; }
+@media (max-width: 760px) {
+  /* En celular: dos columnas que se llenan de arriba abajo, sin huecos. */
+  .pie__mapa { display: block; column-count: 2; column-gap: 24px; }
+  .pie__col { break-inside: avoid; margin-bottom: 28px; }
+  .pie__col:last-child { margin-bottom: 0; }
+}
 .pie__firma { margin: 0; padding: 16px 0 32px; border-top: 1px solid var(--linea); font-size: 15px; color: var(--texto-2); }
 
 /* ---------- Celular ---------- */
