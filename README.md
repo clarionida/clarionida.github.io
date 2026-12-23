@@ -91,5 +91,5 @@ El sitio principal está en español. `/en` y `/pt` presentan el proyecto y enla
 
 ## Rutas que no deben cambiar
 
-- **`/libreta`** está impresa como código QR en la libreta física. No se puede mover ni renombrar. El QR de la edición en inglés apunta a `/libreta/#english`: un script al inicio de `libreta/index.html` lo manda a `/libreta/en/`, y sin JavaScript el ancla lleva al botón «English edition» (`id="english"`).
+- **`/libreta`** está impresa como código QR en la libreta física. No se puede mover ni renombrar. El QR de la edición en inglés apunta a `/libreta/#english`: un script al inicio de `libreta/index.html` lo manda a `/libreta/en/#gracias` (el agradecimiento de la página en inglés), y sin JavaScript el ancla lleva al botón «English edition» (`id="english"`).
 - **`/antiResumenIA/`** era la ruta de la página de la extensión antes de que su repo se llamara `buscar-sin-ia`. GitHub Pages no redirige solo después de renombrar un repo, así que estas carpetas y `404.html` hacen la redirección. Ningún repo de la cuenta debe volver a llamarse `antiResumenIA`: su project site taparía estas redirecciones, y además rompería la redirección que GitHub hace de los enlaces viejos del repo.
