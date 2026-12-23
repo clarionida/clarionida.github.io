@@ -22,8 +22,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <script>
-  // El QR de la edición en inglés apunta a /libreta/#english: llévalo a la página en inglés.
-  if (location.hash === '#english') location.replace('/libreta/en/');
+  // El QR de la edición en inglés apunta a /libreta/#english: llévalo al agradecimiento de la página en inglés.
+  if (location.hash === '#english') location.replace('/libreta/en/#gracias');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -310,9 +310,16 @@
     </div>
   </section>
 
-  <section class="seccion" aria-labelledby="t-bienvenida">
-    <h2 class="titulo-3" id="t-bienvenida">¿Llegaste por el código de tu libreta?</h2>
-    <p>Qué gusto que estés aquí, y gracias por elegirla. Esta libreta está hecha para acompañarte todo 2027, a mano y lejos de las pantallas. Aquí abajo encontrarás cómo usarla, unos consejos para que te dure todo el año y respuestas a las dudas más comunes.</p>
+  <section class="seccion" id="gracias" aria-labelledby="t-bienvenida">
+    <div class="gracias">
+      <div class="gracias__colores" aria-hidden="true"><span class="c-verde-oscuro"></span><span class="c-verde"></span><span class="c-amarillo"></span><span class="c-naranja"></span><span class="c-rojo"></span><span class="c-gris"></span><span class="c-celeste"></span><span class="c-azul"></span><span class="c-morado"></span><span class="c-rosa"></span><span class="c-cafe"></span></div>
+      <p class="gracias__ante">¿Llegaste por el código de tu libreta?</p>
+      <h2 class="gracias__titulo" id="t-bienvenida">Gracias</h2>
+      <p>Gracias de corazón por elegir esta libreta. Empezó como unas cuadrículas dibujadas con regla y pluma, y saber que ahora acompaña tu año nos llena de alegría.</p>
+      <p>Ojalá que cada noche, al colorear tu día, encuentres un momento solo para ti. No tiene que ser perfecto: un día en blanco también es parte de la historia. Y ojalá que al final del año tus cuadrículas te cuenten algo nuevo sobre ti.</p>
+      <p>Aquí abajo encontrarás cómo usarla, consejos para que te dure todo el año y respuestas a las dudas más comunes. Si algún día tus colores te revelan algo, nos encantaría saberlo: cuéntanos en <a href="https://www.instagram.com/clarionida">Instagram</a>.</p>
+      <p class="gracias__firma">Con cariño,<br>Clariónida</p>
+    </div>
   </section>
 
   <section class="seccion" aria-labelledby="t-historia">
