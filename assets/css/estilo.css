@@ -406,14 +406,12 @@ a:hover { color: var(--bermellon-oscuro); }
 }
 
 /* Distinción de la libreta (ranking con fecha) */
-/* Recuadro que sobresale hacia el margen: el texto de adentro queda alineado con el
-   resto (margin-left negativo = padding-left + borde). */
-.seccion .distincion {
-  display: inline-block; margin: 16px 0 0 -13px; padding: 6px 14px 6px 12px;
-  font-size: 16px; line-height: 1.45; color: var(--texto-2);
-  background: var(--tarjeta); border: 1px solid var(--borde-tarjeta); border-radius: 10px;
+.distincion {
+  display: inline-block;
+  margin: 16px 0 0; padding: 6px 14px; font-size: 15px; line-height: 1.4;
+  background: var(--tarjeta); border: 1px solid var(--borde-tarjeta); border-radius: 999px; color: var(--texto-2);
 }
 .distincion b { color: var(--texto); font-weight: 600; }
 .distincion__estrella { color: var(--bermellon-oscuro); }
 .distincion__fecha { white-space: nowrap; }
-@media (max-width: 640px) { .seccion .distincion { font-size: 15px; } }
+@media (max-width: 640px) { .distincion { border-radius: 12px; font-size: 14px; } }
